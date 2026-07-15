@@ -1,0 +1,14 @@
+# Prebuilt files (large binary blobs)
+*.img
+!prebuilt/*.img
+
+# Python scripts
+extract_kernel.py
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+.vscode/

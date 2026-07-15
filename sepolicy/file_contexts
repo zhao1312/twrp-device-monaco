@@ -1,0 +1,18 @@
+# SELinux policy for TWRP on XTC Z11 (monaco)
+
+# Allow recovery to access all partitions
+allow recovery_block_device block_device { blk_file { open read write } }
+allow recovery_system_block_device system_block_device { blk_file { open read write } }
+
+# Allow recovery to mount filesystems
+allow recovery fs { filesystem { mount remount unmount } }
+
+# Allow TWRP to access dynamic partition tools
+allow recovery toolbox_exec { file { execute open read } }
+
+# Allow ADB in recovery
+allow adbd recovery_exec { file { execute } }
+allow adbd self { capability { net_admin } }
+
+# Allow recovery init scripts
+allow recovery shell_exec { file { execute open read } }
